@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 142.1 76.2% 36.3%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 142.1 76.2% 36.3%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .wallet-card {
+    @apply bg-white/10 backdrop-blur-2xl border border-white/20 rounded-xl p-6 shadow-2xl hover:shadow-primary/20 transition-all duration-300;
+  }
+  
+  .wallet-card-header {
+    @apply flex items-center justify-between mb-4;
+  }
+  
+  .wallet-card-content {
+    @apply space-y-4;
+  }
+  
+  .wallet-balance {
+    @apply text-3xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent;
+  }
+  
+  .wallet-address {
+    @apply text-sm text-muted-foreground font-mono bg-black/20 px-2 py-1 rounded;
+  }
+  
+  .transaction-item {
+    @apply flex items-center justify-between p-4 border-b border-white/10 last:border-b-0 hover:bg-white/5 transition-colors;
+  }
+  
+  .transaction-amount {
+    @apply font-semibold;
+  }
+  
+  .transaction-amount.positive {
+    @apply text-green-400;
+  }
+  
+  .transaction-amount.negative {
+    @apply text-red-400;
+  }
+  
+  .provider-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm;
+  }
+  
+  .provider-badge.ethereum {
+    @apply bg-wallet-ethereum/20 text-wallet-ethereum border border-wallet-ethereum/30 backdrop-blur-sm;
+  }
+  
+  .provider-badge.solana {
+    @apply bg-wallet-solana/20 text-wallet-solana border border-wallet-solana/30 backdrop-blur-sm;
+  }
+  
+  .provider-badge.polygon {
+    @apply bg-wallet-polygon/20 text-wallet-polygon border border-wallet-polygon/30 backdrop-blur-sm;
+  }
+  
+  .provider-badge.arbitrum {
+    @apply bg-wallet-arbitrum/20 text-wallet-arbitrum border border-wallet-arbitrum/30 backdrop-blur-sm;
+  }
+  
+  .cosmic-gradient {
+    @apply bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900;
+  }
+  
+  .space-gradient {
+    @apply bg-gradient-to-br from-black via-blue-900/50 to-purple-900/50;
+  }
+  
+  .nebula-gradient {
+    @apply bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 shadow-2xl;
+  }
+  
+  .glass-effect.dark {
+    @apply backdrop-blur-xl bg-black/20 border-white/10 shadow-2xl;
+  }
+  
+  .cosmic-card {
+    @apply bg-gradient-to-br from-white/10 to-white/20 backdrop-blur-2xl border border-white/20 rounded-xl shadow-2xl;
+  }
+  
+  .cosmic-button {
+    @apply bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-primary/25;
+  }
+  
+  .cosmic-text {
+    @apply bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent;
+  }
+  
+  .cosmic-glow {
+    @apply shadow-[0_0_20px_rgba(142,68,173,0.3)];
+  }
+  
+  .cosmic-pulse {
+    animation: cosmic-pulse 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes cosmic-pulse {
+    0% {
+      box-shadow: 0 0 20px rgba(142, 68, 173, 0.3);
+    }
+    100% {
+      box-shadow: 0 0 30px rgba(142, 68, 173, 0.6);
+    }
+  }
+  
+  .cosmic-float {
+    animation: cosmic-float 4s ease-in-out infinite;
+  }
+  
+  @keyframes cosmic-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+  
+  .cosmic-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    background-size: 200% 100%;
+    animation: cosmic-shimmer 3s infinite;
+  }
+  
+  @keyframes cosmic-shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+} 
